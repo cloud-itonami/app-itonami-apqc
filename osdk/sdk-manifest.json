@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-apqc-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiApqc",
+  "ontologySha256": "873503811f454b782d1e6d17718f96547dee1ddf7e961a33492a454a5d7427b5",
+  "ontologyMetadataSha256": "e0f432280960d1efbf13d76548e9228761f7861e24102659fe0d07a9aa5480ee",
+  "sdkTreeSha256": "de600ca5b78b9ba2d1ba919899f62d7b8dd95ea0f5921cb3246ce7e26993248d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aac32f25b8d7799186f3ef826323fa602326f1a5bffaea4f2966ca94765bfed0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f9cadb2c1ed276a4d55bf2f0d400393f19e3d5bbfd13015de51d7159a744620b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ad8aea9af64a82a82aecf17dc89432858678f14020f8c0fbca38ef73fe61bab7"
+    },
+    {
+      "path": "sdk/ontology/actions/captureCoverageSnapshot.ts",
+      "sha256": "9d70bac29f8dffa90f11b999e63311bd1c5835529d2c7ab7813be788fe7047c8"
+    },
+    {
+      "path": "sdk/ontology/actions/materializeSubprocessDid.ts",
+      "sha256": "085d64cf43d3f8f7aff3acd51aca1d28904dd8ea01c86ad488b04502d9414ba9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorIdentity.ts",
+      "sha256": "95881a2a4dbde19b0de41e3b47846ff0759e04e7006cdeacaba9e5e59cae846f"
+    },
+    {
+      "path": "sdk/ontology/actions/syncProcessCategory.ts",
+      "sha256": "26743cb28670b8080585c32cb3191cd218b0eba5d28e7286b508d8e78e02b795"
+    },
+    {
+      "path": "sdk/ontology/actions/validateLexiconContract.ts",
+      "sha256": "5cb79365fd4ef4fcba9cd5f9dccc98894eaaae85bd69e48bf3b724bc1fc6629c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyRepositoryContract.ts",
+      "sha256": "8b266ceaba0988e0095885d6674ae89b648ed425880b276e522df9a26366082d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5698b7f6748b4235ea7d014af764fedb14349fe023f2fd476b91d919a17e8a23"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bdafaf830307f1ce25cbcb994557ab60999d13941a2f5fae006088699d851f66"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorIdentity.ts",
+      "sha256": "de928bda7348a337b5e184fd5baba05cf1a05c26e3160d362036893ff5516f09"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageSnapshot.ts",
+      "sha256": "562f486faf6b2d890608ed972e02b4ef2264b5f9b95e707016a53b22d2b7f3ae"
+    },
+    {
+      "path": "sdk/ontology/objects/LexiconContract.ts",
+      "sha256": "9092310e385e4039a7eaf6dad964c6d204b6ee38693deadc34d9f96fa8476760"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessCategory.ts",
+      "sha256": "cf61b5db432ba386c98964bbaf6651e367db2b7263d9fe81fe516a699dd5f863"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryContract.ts",
+      "sha256": "360ddec2e0028d8ea23a256008046daefd89ba9618bacbdb3f70f506005c07d1"
+    },
+    {
+      "path": "sdk/ontology/objects/SubprocessDefinition.ts",
+      "sha256": "f59c464c9a7a17347bb0b9e6f97c25a1b81aa1f19955796b51e936a8950ac4f4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
