@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-apqc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.apqcpcfcoordinator.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-apqc")
+  (:iri-base "https://itonami.cloud/ns/apqc-pcf-coordinator#")
+
+  (class :apqc-pcf-coordinator/ProcessCategory
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/categoryCode :apqc-pcf-coordinator/categoryName :apqc-pcf-coordinator/maturityLevel :apqc-pcf-coordinator/isicRev5Code :apqc-pcf-coordinator/lastSyncedAt])
+    (:invariant "maturityLevel must be an integer in range [1, 4]; maturityLevel=1 implies :authoritative sourcing, maturityLevel in [2,4] implies :represent")
+    (:meaning "Governs the sourcing maturity level of each process category, ensuring L1 categories are authoritative and L2-L4 are representative."))
+
+  (class :apqc-pcf-coordinator/SubprocessDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/subprocessDid :apqc-pcf-coordinator/parentCategoryCode :apqc-pcf-coordinator/meshTopic :apqc-pcf-coordinator/wasmComponentPath :apqc-pcf-coordinator/materializedAt :apqc-pcf-coordinator/isActive])
+    (:invariant "subprocessDid must match DID syntax (did:web:*); parentCategoryCode must resolve to an existing ProcessCategory; isActive must be true befor")
+    (:meaning "Ensures each subprocess definition carries a valid DID and is linked to a parent process category with consistent mesh placement."))
+
+  (class :apqc-pcf-coordinator/CoverageSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/snapshotTimestamp :apqc-pcf-coordinator/totalCategories :apqc-pcf-coordinator/coveredCategories :apqc-pcf-coordinator/coverageRatio :apqc-pcf-coordinator/bpmnArtifactPath])
+    (:invariant "coverageRatio must equal coveredCategories / totalCategories (0.0 <= coverageRatio <= 1.0); coveredCategories <= totalCategories must always")
+    (:meaning "Maintains mathematical consistency of coverage snapshots by ensuring the ratio reflects actual covered vs total counts."))
+
+  (class :apqc-pcf-coordinator/ActorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/actorDid :apqc-pcf-coordinator/meshTopic :apqc-pcf-coordinator/placementTier :apqc-pcf-coordinator/requiredCapabilities :apqc-pcf-coordinator/registeredAt])
+    (:invariant "actorDid must start with 'did:web:'; placementTier must be one of {edge, zone, core}; requiredCapabilities must include cap/kqe.")
+    (:meaning "Enforces that actor identities are registered with valid mesh topics and placement tiers consistent with the Itonami mesh architecture."))
+
+  (class :apqc-pcf-coordinator/LexiconContract
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/lexiconName :apqc-pcf-coordinator/contractVersion :apqc-pcf-coordinator/wireFormat :apqc-pcf-coordinator/isContractValid :apqc-pcf-coordinator/lastValidatedAt])
+    (:invariant "contractVersion must match semver pattern; isContractValid must be true before any SubprocessDefinition references this contract via lexicon")
+    (:meaning "Guarantees that lexicon contracts follow semantic versioning and are validated before being referenced by subprocesses."))
+
+  (class :apqc-pcf-coordinator/RepositoryContract
+    (:extends [:kotoba/Resource])
+    (:implements [:apqc-pcf-coordinator/DomainGovernedArtifact])
+    (:primary-key :apqc-pcf-coordinator/entityId)
+    (:required [:apqc-pcf-coordinator/entityId :apqc-pcf-coordinator/contractName :apqc-pcf-coordinator/dependencyFloorSha :apqc-pcf-coordinator/blueprintIsicCode :apqc-pcf-coordinator/contractStatus :apqc-pcf-coordinator/lastCheckedAt])
+    (:invariant "dependencyFloorSha must be a valid 40-character git SHA; blueprintIsicCode must be '7020' for this repository; contractStatus must be 'activ")
+    (:meaning "Enforces that dependency floors are met and that the blueprint ISIC code aligns with the registered industry classification."))
+
+  (relation :apqc-pcf-coordinator/categoryContainsSubprocess
+    (:from :apqc-pcf-coordinator/ProcessCategory)
+    (:to :apqc-pcf-coordinator/SubprocessDefinition)
+    (:foreign-key :apqc-pcf-coordinator/entityId))
+
+  (relation :apqc-pcf-coordinator/snapshotCoversCategory
+    (:from :apqc-pcf-coordinator/CoverageSnapshot)
+    (:to :apqc-pcf-coordinator/ProcessCategory)
+    (:foreign-key :apqc-pcf-coordinator/entityId))
+
+  (relation :apqc-pcf-coordinator/actorIdentityGovernsSubprocess
+    (:from :apqc-pcf-coordinator/ActorIdentity)
+    (:to :apqc-pcf-coordinator/SubprocessDefinition)
+    (:foreign-key :apqc-pcf-coordinator/entityId))
+
+  (relation :apqc-pcf-coordinator/lexiconContractGovernsEvent
+    (:from :apqc-pcf-coordinator/LexiconContract)
+    (:to :apqc-pcf-coordinator/SubprocessDefinition)
+    (:foreign-key :apqc-pcf-coordinator/entityId))
+
+  (relation :apqc-pcf-coordinator/repositoryContractEnforcesLexicon
+    (:from :apqc-pcf-coordinator/RepositoryContract)
+    (:to :apqc-pcf-coordinator/LexiconContract)
+    (:foreign-key :apqc-pcf-coordinator/entityId))
+
+  (action :apqc-pcf-coordinator/materialize-subprocess-did
+    (:target :apqc-pcf-coordinator/SubprocessDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path."))
+
+  (action :apqc-pcf-coordinator/capture-coverage-snapshot
+    (:target :apqc-pcf-coordinator/CoverageSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio."))
+
+  (action :apqc-pcf-coordinator/register-actor-identity
+    (:target :apqc-pcf-coordinator/ActorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates the DID-based actor identity record with mesh topic, placement tier, and required capabilities."))
+
+  (action :apqc-pcf-coordinator/validate-lexicon-contract
+    (:target :apqc-pcf-coordinator/LexiconContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp."))
+
+  (action :apqc-pcf-coordinator/verify-repository-contract
+    (:target :apqc-pcf-coordinator/RepositoryContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks dependency floors, seed integrity, and blueprint ISIC alignment for the repository contract and updates verification status."))
+
+  (action :apqc-pcf-coordinator/sync-process-category
+    (:target :apqc-pcf-coordinator/ProcessCategory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed."))
+
+)
