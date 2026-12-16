@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncProcessCategory {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    categoryCode: {
-      displayName: 'CategoryCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     categoryName: {
@@ -65,11 +65,29 @@ export namespace syncProcessCategory {
       nullable: true;
       type: 'timestamp';
     };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pcfLevel: {
+      displayName: 'PcfLevel';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceTier: {
+      displayName: 'SourceTier';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace syncProcessCategory {
   };
 
   /**
-   * Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.
+   * Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.
    */
   export interface Params {
-    readonly categoryCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly categoryName: ActionParam.PrimitiveType<'string'>;
 
@@ -107,7 +125,13 @@ export namespace syncProcessCategory {
 
     readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly maturityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pcfLevel: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceTier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace syncProcessCategory {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.
+     * Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncProcessCategory.Params,
@@ -132,13 +156,13 @@ export namespace syncProcessCategory {
 }
 
 /**
- * Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.
+ * Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} categoryCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} categoryName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -147,14 +171,17 @@ export namespace syncProcessCategory {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [isicRev5Code]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"integer">} maturityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pcfLevel
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceTier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncProcessCategory extends ActionDefinition<syncProcessCategory.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncProcessCategory';
-    description: 'Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.';
+    description: 'Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.';
     displayName: 'Sync Process Category';
     modifiedEntities: {
       ProcessCategory: {

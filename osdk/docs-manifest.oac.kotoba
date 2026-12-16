@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-apqc
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.apqcpcfcoordinator.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-apqc")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1505)
+    (:md/sha256 "76220564262c8073dba5b98e35afae6db3a99ada64a838ce4b6ff712dc7ac104"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "kotoba/MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2237)
+    (:md/sha256 "a7f15a1d96e04e931f55020b5f25d9582b291284467e42313744bc7e7ac6afed"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 3734)
+    (:md/sha256 "3b652ba0132ebb707380f47a6828f5075807636748aa6482543cb91aaa87b7d8"))
+
+)

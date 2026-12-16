@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorIdentity,
   CoverageSnapshot,
+  RepositoryAnchor,
   LexiconContract,
+  SekaiShushuDomain,
   ProcessCategory,
   RepositoryContract,
   SubprocessDefinition,

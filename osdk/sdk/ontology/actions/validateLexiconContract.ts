@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateLexiconContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractDigest: {
+      displayName: 'ContractDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     contractVersion: {
       displayName: 'ContractVersion';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +59,32 @@ export namespace validateLexiconContract {
       nullable: false;
       type: 'string';
     };
-    isContractValid: {
-      displayName: 'IsContractValid';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    lexiconName: {
-      displayName: 'LexiconName';
+    lexiconPath: {
+      displayName: 'LexiconPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validatedAt: {
+      displayName: 'ValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -77,19 +95,23 @@ export namespace validateLexiconContract {
       nullable: false;
       type: 'string';
     };
-    wireFormat: {
-      displayName: 'WireFormat';
+    validationPassed: {
+      displayName: 'ValidationPassed';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
   };
 
   /**
-   * Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.
+   * Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.
    */
   export interface Params {
-    readonly contractVersion: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly contractVersion?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +123,25 @@ export namespace validateLexiconContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isContractValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lexiconPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lexiconName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wireFormat: ActionParam.PrimitiveType<'string'>;
+    readonly validationPassed: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.
+     * Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateLexiconContract.Params,
@@ -132,29 +156,32 @@ export namespace validateLexiconContract {
 }
 
 /**
- * Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.
+ * Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contractVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractDigest
+ * @param {ActionParam.PrimitiveType<"string">} [contractVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isContractValid]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} lexiconName
+ * @param {ActionParam.PrimitiveType<"string">} lexiconPath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wireFormat
+ * @param {ActionParam.PrimitiveType<"boolean">} validationPassed
  */
 export interface validateLexiconContract extends ActionDefinition<validateLexiconContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateLexiconContract';
-    description: 'Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.';
+    description: 'Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.';
     displayName: 'Validate Lexicon Contract';
     modifiedEntities: {
       LexiconContract: {

@@ -18,25 +18,40 @@ import type {
 
 export namespace LexiconContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contractDigest'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isContractValid'
-    | 'lastValidatedAt'
-    | 'lexiconName'
+    | 'lexiconPath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest'
-    | 'wireFormat';
+    | 'validationPassed';
 
   export interface Links {
-    readonly enforcingRepository: $SingleLinkAccessor<RepositoryContract>;
-    readonly governedSubprocesses: SubprocessDefinition.ObjectSet;
+    readonly boundSubprocesses: SubprocessDefinition.ObjectSet;
+    readonly contractRecord: $SingleLinkAccessor<RepositoryContract>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractDigest'
+     */
+    readonly contractDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +91,21 @@ export namespace LexiconContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsContractValid'
+     *   display name: 'LexiconPath'
      */
-    readonly isContractValid: $PropType['boolean'] | undefined;
+    readonly lexiconPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LexiconName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lexiconName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,15 +115,21 @@ export namespace LexiconContract {
     /**
      *   property status: active
      *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'WireFormat'
+     *   display name: 'ValidationPassed'
      */
-    readonly wireFormat: $PropType['string'] | undefined;
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface LexiconContract extends $ObjectTypeDefinition {
     strictProps: LexiconContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LexiconContract';
-    description: 'A wire-format lexicon definition that governs the shape of events emitted or consumed by the APQC actor on the mesh.';
+    description: 'A validated contract binding wire lexicons to kotoba S-form specifications, ensuring schema integrity across the mesh.';
     displayName: 'Lexicon Contract';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,31 @@ export interface LexiconContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcingRepository: $ObjectMetadata.Link<RepositoryContract, false>;
-      governedSubprocesses: $ObjectMetadata.Link<SubprocessDefinition, true>;
+      boundSubprocesses: $ObjectMetadata.Link<SubprocessDefinition, true>;
+      contractRecord: $ObjectMetadata.Link<RepositoryContract, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractDigest'
+       */
+      contractDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +233,21 @@ export interface LexiconContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsContractValid'
+       *   display name: 'LexiconPath'
        */
-      isContractValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lexiconPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LexiconName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lexiconName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,15 +257,21 @@ export interface LexiconContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'WireFormat'
+       *   display name: 'ValidationPassed'
        */
-      wireFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.LexiconContract';
     status: 'ACTIVE';

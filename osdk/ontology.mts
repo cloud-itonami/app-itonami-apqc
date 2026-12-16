@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,99 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-apqc under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objProcessCategory = defineObject({
   apiName: "ProcessCategory",
-  displayName: "PCF Process Category",
-  pluralDisplayName: "PCF Process Categorys",
-  description: "A top-level or sub-level process category from the APQC Process Classification Framework, sourced at a defined maturity level (L1 authoritative, L2-L4 representative).",
+  displayName: "Process Category",
+  pluralDisplayName: "Process Categorys",
+  description: "A node in the APQC PCF v7.4 hierarchical classification tree, sourced from the authoritative L1 catalog boundary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    categoryCode: str(),
+    pcfLevel: int(),
     categoryName: str(),
-    maturityLevel: int(),
+    sourceTier: str(),
     isicRev5Code: str(),
     lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSubprocessDefinition = defineObject({
-  apiName: "SubprocessDefinition",
-  displayName: "Materialized Subprocess",
-  pluralDisplayName: "Materialized Subprocesses",
-  description: "A materialized subprocess derived from a process category, carrying its own DID identity and mesh placement metadata.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    subprocessDid: str(),
-    parentCategoryCode: str(),
-    meshTopic: str(),
-    wasmComponentPath: str(),
-    materializedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,45 +155,50 @@ export const objCoverageSnapshot = defineObject({
   apiName: "CoverageSnapshot",
   displayName: "Coverage Snapshot",
   pluralDisplayName: "Coverage Snapshots",
-  description: "A point-in-time snapshot of process category coverage across the PCF hierarchy, used to track completeness of subprocess materialization.",
+  description: "Point-in-time measurement of PCF category coverage across the actor's materialized subprocess graph.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    snapshotTimestamp: ts(),
+    capturedAt: ts(),
     totalCategories: int(),
     coveredCategories: int(),
     coverageRatio: dbl(),
-    bpmnArtifactPath: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    bpmnRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objActorIdentity = defineObject({
-  apiName: "ActorIdentity",
-  displayName: "Actor DID Identity",
-  pluralDisplayName: "Actor DID Identitys",
-  description: "The decentralized identity record for the APQC coordinator actor, including its DID document and mesh placement configuration.",
+export const objSubprocessDefinition = defineObject({
+  apiName: "SubprocessDefinition",
+  displayName: "Subprocess Definition",
+  pluralDisplayName: "Subprocess Definitions",
+  description: "A materialized subprocess cell compiled from kotoba-clj defgraph to WASM Component, bound to a PCF category.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    actorDid: str(),
-    meshTopic: str(),
-    placementTier: str(),
-    requiredCapabilities: str(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    subprocessName: str(),
+    didMaterialized: bool(),
+    wasmComponentRef: str(),
+    compiledAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +208,50 @@ export const objLexiconContract = defineObject({
   apiName: "LexiconContract",
   displayName: "Lexicon Contract",
   pluralDisplayName: "Lexicon Contracts",
-  description: "A wire-format lexicon definition that governs the shape of events emitted or consumed by the APQC actor on the mesh.",
+  description: "A validated contract binding wire lexicons to kotoba S-form specifications, ensuring schema integrity across the mesh.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    lexiconName: str(),
+    contractDigest: str(),
+    lexiconPath: str(),
+    validationPassed: bool(),
+    validatedAt: ts(),
     contractVersion: str(),
-    wireFormat: str(),
-    isContractValid: bool(),
-    lastValidatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objActorIdentity = defineObject({
+  apiName: "ActorIdentity",
+  displayName: "Actor Identity",
+  pluralDisplayName: "Actor Identitys",
+  description: "Registered identity record for the apqc actor, binding DID, ISIC classification, and mesh placement.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorDid: str(),
+    isicRev5Code: str(),
+    meshPlacement: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,34 +261,37 @@ export const objRepositoryContract = defineObject({
   apiName: "RepositoryContract",
   displayName: "Repository Contract",
   pluralDisplayName: "Repository Contracts",
-  description: "A contract record governing the integrity and sourcing rules for the APQC repository, including seed integrity and dependency floors.",
+  description: "Governed contract binding repository-level invariants including dependency floors, build integrity, and test coverage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    contractName: str(),
-    dependencyFloorSha: str(),
-    blueprintIsicCode: str(),
-    contractStatus: str(),
-    lastCheckedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repoSlug: str(),
+    contractDigest: str(),
+    verificationPassed: bool(),
+    verifiedAt: ts(),
+    dependencyFloorMet: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCategoryContainsSubprocess = defineLink({
-  apiName: "categoryContainsSubprocess",
+export const linkProcessCategoryHasSubprocess = defineLink({
+  apiName: "processCategoryHasSubprocess",
   one: {
     object: objProcessCategory,
     metadata: {
-      apiName: "subprocesses",
-      displayName: "subprocesses",
-      pluralDisplayName: "subprocesses",
+      apiName: "subprocessDefinitions",
+      displayName: "subprocessDefinitions",
+      pluralDisplayName: "subprocessDefinitions",
       visibility: "NORMAL",
     },
   },
@@ -248,42 +307,65 @@ export const linkCategoryContainsSubprocess = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSnapshotCoversCategory = defineLink({
-  apiName: "snapshotCoversCategory",
+export const linkCoverageSnapshotCoversCategory = defineLink({
+  apiName: "coverageSnapshotCoversCategory",
   one: {
     object: objCoverageSnapshot,
     metadata: {
-      apiName: "coveredCategoriesViaSnapshotCoversCategory",
-      displayName: "coveredCategoriesViaSnapshotCoversCategory",
-      pluralDisplayName: "coveredCategoriesViaSnapshotCoversCategory",
+      apiName: "coveredCategoriesViaCoverageSnapshotCoversCategory",
+      displayName: "coveredCategoriesViaCoverageSnapshotCoversCategory",
+      pluralDisplayName: "coveredCategoriesViaCoverageSnapshotCoversCategory",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProcessCategory,
     metadata: {
-      apiName: "snapshots",
-      displayName: "snapshots",
-      pluralDisplayName: "snapshots",
+      apiName: "snapshotRecord",
+      displayName: "snapshotRecord",
+      pluralDisplayName: "snapshotRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorIdentityGovernsSubprocess = defineLink({
-  apiName: "actorIdentityGovernsSubprocess",
+export const linkLexiconContractBindsSubprocess = defineLink({
+  apiName: "lexiconContractBindsSubprocess",
   one: {
-    object: objActorIdentity,
+    object: objLexiconContract,
     metadata: {
-      apiName: "governedSubprocesses",
-      displayName: "governedSubprocesses",
-      pluralDisplayName: "governedSubprocesses",
+      apiName: "boundSubprocesses",
+      displayName: "boundSubprocesses",
+      pluralDisplayName: "boundSubprocesses",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSubprocessDefinition,
+    metadata: {
+      apiName: "contractRecord",
+      displayName: "contractRecord",
+      pluralDisplayName: "contractRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkActorIdentityGovernsRepository = defineLink({
+  apiName: "actorIdentityGovernsRepository",
+  one: {
+    object: objActorIdentity,
+    metadata: {
+      apiName: "governedContracts",
+      displayName: "governedContracts",
+      pluralDisplayName: "governedContracts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRepositoryContract,
     metadata: {
       apiName: "governingIdentity",
       displayName: "governingIdentity",
@@ -294,63 +376,86 @@ export const linkActorIdentityGovernsSubprocess = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLexiconContractGovernsEvent = defineLink({
-  apiName: "lexiconContractGovernsEvent",
-  one: {
-    object: objLexiconContract,
-    metadata: {
-      apiName: "governedSubprocesses",
-      displayName: "governedSubprocesses",
-      pluralDisplayName: "governedSubprocesses",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSubprocessDefinition,
-    metadata: {
-      apiName: "governingContract",
-      displayName: "governingContract",
-      pluralDisplayName: "governingContract",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkRepositoryContractEnforcesLexicon = defineLink({
-  apiName: "repositoryContractEnforcesLexicon",
+export const linkRepositoryContractValidatesLexicon = defineLink({
+  apiName: "repositoryContractValidatesLexicon",
   one: {
     object: objRepositoryContract,
     metadata: {
-      apiName: "enforcedContracts",
-      displayName: "enforcedContracts",
-      pluralDisplayName: "enforcedContracts",
+      apiName: "validatedLexicons",
+      displayName: "validatedLexicons",
+      pluralDisplayName: "validatedLexicons",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLexiconContract,
     metadata: {
-      apiName: "enforcingRepository",
-      displayName: "enforcingRepository",
-      pluralDisplayName: "enforcingRepository",
+      apiName: "contractRecord",
+      displayName: "contractRecord",
+      pluralDisplayName: "contractRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionMaterializeSubprocessDid = defineCreateObjectAction({
-  objectType: objSubprocessDefinition,
-  apiName: "materialize-subprocess-did",
-  displayName: "Materialize Subprocess DID",
-  description: "Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "apqcPcfCoordinatorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "apqcPcfCoordinatorGovernedRecords",
+      displayName: "apqcPcfCoordinatorGovernedRecords",
+      pluralDisplayName: "apqcPcfCoordinatorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProcessCategory,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "apqcPcfCoordinatorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "apqcPcfCoordinatorDomainItems",
+      displayName: "apqcPcfCoordinatorDomainItems",
+      pluralDisplayName: "apqcPcfCoordinatorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProcessCategory,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionSyncProcessCategory = defineCreateObjectAction({
+  objectType: objProcessCategory,
+  apiName: "sync-process-category",
+  displayName: "Sync Process Category",
+  description: "Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subprocessDid: reqStr(),
-    parentCategoryCode: reqStr(),
-    meshTopic: reqStr(),
+    pcfLevel: reqInt(),
+    categoryName: reqStr(),
+    sourceTier: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,11 +468,11 @@ export const actionCaptureCoverageSnapshot = defineCreateObjectAction({
   objectType: objCoverageSnapshot,
   apiName: "capture-coverage-snapshot",
   displayName: "Capture Coverage Snapshot",
-  description: "Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.",
+  description: "Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    snapshotTimestamp: reqTs(),
+    capturedAt: reqTs(),
     totalCategories: reqInt(),
     coveredCategories: reqInt(),
     egressPermitted: reqBool(),
@@ -378,17 +483,17 @@ export const actionCaptureCoverageSnapshot = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterActorIdentity = defineCreateObjectAction({
-  objectType: objActorIdentity,
-  apiName: "register-actor-identity",
-  displayName: "Register Actor Identity",
-  description: "Registers or updates the DID-based actor identity record with mesh topic, placement tier, and required capabilities.",
+export const actionMaterializeSubprocessDid = defineCreateObjectAction({
+  objectType: objSubprocessDefinition,
+  apiName: "materialize-subprocess-did",
+  displayName: "Materialize Subprocess DID",
+  description: "Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actorDid: reqStr(),
-    meshTopic: reqStr(),
-    placementTier: reqStr(),
+    subprocessName: reqStr(),
+    didMaterialized: reqBool(),
+    wasmComponentRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +506,32 @@ export const actionValidateLexiconContract = defineCreateObjectAction({
   objectType: objLexiconContract,
   apiName: "validate-lexicon-contract",
   displayName: "Validate Lexicon Contract",
-  description: "Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.",
+  description: "Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    lexiconName: reqStr(),
-    contractVersion: reqStr(),
-    wireFormat: reqStr(),
+    contractDigest: reqStr(),
+    lexiconPath: reqStr(),
+    validationPassed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterActorIdentity = defineCreateObjectAction({
+  objectType: objActorIdentity,
+  apiName: "register-actor-identity",
+  displayName: "Register Actor Identity",
+  description: "Register or update the actor's DID, ISIC classification, and mesh placement in the identity registry.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actorDid: reqStr(),
+    isicRev5Code: reqStr(),
+    meshPlacement: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,32 +544,13 @@ export const actionVerifyRepositoryContract = defineCreateObjectAction({
   objectType: objRepositoryContract,
   apiName: "verify-repository-contract",
   displayName: "Verify Repository Contract",
-  description: "Checks dependency floors, seed integrity, and blueprint ISIC alignment for the repository contract and updates verification status.",
+  description: "Execute full repository contract verification including dependency floor checks, build integrity, and test coverage.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    contractName: reqStr(),
-    dependencyFloorSha: reqStr(),
-    blueprintIsicCode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSyncProcessCategory = defineCreateObjectAction({
-  objectType: objProcessCategory,
-  apiName: "sync-process-category",
-  displayName: "Sync Process Category",
-  description: "Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    categoryCode: reqStr(),
-    categoryName: reqStr(),
-    maturityLevel: reqInt(),
+    repoSlug: reqStr(),
+    contractDigest: reqStr(),
+    verificationPassed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

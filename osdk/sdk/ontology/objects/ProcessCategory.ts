@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SubprocessDefinition } from './SubprocessDefinition.js';
 import type { CoverageSnapshot } from './CoverageSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +20,7 @@ import type {
 
 export namespace ProcessCategory {
   export type PropertyKeys =
-    | 'categoryCode'
+    | 'canonicalTargetId'
     | 'categoryName'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,22 +29,27 @@ export namespace ProcessCategory {
     | 'governanceStatus'
     | 'isicRev5Code'
     | 'lastSyncedAt'
-    | 'maturityLevel'
+    | 'ontologyVerificationState'
+    | 'pcfLevel'
+    | 'repositoryAnchorId'
+    | 'sourceTier'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly snapshots: $SingleLinkAccessor<CoverageSnapshot>;
-    readonly subprocesses: SubprocessDefinition.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly snapshotRecord: $SingleLinkAccessor<CoverageSnapshot>;
+    readonly subprocessDefinitions: SubprocessDefinition.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +101,27 @@ export namespace ProcessCategory {
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maturityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PcfLevel'
+     */
+    readonly pcfLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceTier'
+     */
+    readonly sourceTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +164,8 @@ export interface ProcessCategory extends $ObjectTypeDefinition {
     strictProps: ProcessCategory.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcessCategory';
-    description: 'A top-level or sub-level process category from the APQC Process Classification Framework, sourced at a defined maturity level (L1 authoritative, L2-L4 representative).';
-    displayName: 'PCF Process Category';
+    description: 'A node in the APQC PCF v7.4 hierarchical classification tree, sourced from the authoritative L1 catalog boundary.';
+    displayName: 'Process Category';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +173,16 @@ export interface ProcessCategory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      snapshots: $ObjectMetadata.Link<CoverageSnapshot, false>;
-      subprocesses: $ObjectMetadata.Link<SubprocessDefinition, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      snapshotRecord: $ObjectMetadata.Link<CoverageSnapshot, false>;
+      subprocessDefinitions: $ObjectMetadata.Link<SubprocessDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +191,9 @@ export interface ProcessCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,27 @@ export interface ProcessCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      maturityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PcfLevel'
+       */
+      pcfLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceTier'
+       */
+      sourceTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
