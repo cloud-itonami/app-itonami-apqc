@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ActorIdentity } from './ActorIdentity.js';
 import type { LexiconContract } from './LexiconContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,42 +18,40 @@ import type {
 
 export namespace RepositoryContract {
   export type PropertyKeys =
-    | 'blueprintIsicCode'
-    | 'contractName'
-    | 'contractStatus'
+    | 'canonicalTargetId'
+    | 'contractDigest'
     | 'createdAt'
-    | 'dependencyFloorSha'
+    | 'dependencyFloorMet'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCheckedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'repoSlug'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationPassed'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enforcedContracts: LexiconContract.ObjectSet;
+    readonly governingIdentity: $SingleLinkAccessor<ActorIdentity>;
+    readonly validatedLexicons: LexiconContract.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintIsicCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintIsicCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractName'
+     *   display name: 'ContractDigest'
      */
-    readonly contractName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractStatus'
-     */
-    readonly contractStatus: $PropType['string'] | undefined;
+    readonly contractDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +61,9 @@ export namespace RepositoryContract {
     /**
      *   property status: active
      *
-     *   display name: 'DependencyFloorSha'
+     *   display name: 'DependencyFloorMet'
      */
-    readonly dependencyFloorSha: $PropType['string'] | undefined;
+    readonly dependencyFloorMet: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +91,21 @@ export namespace RepositoryContract {
     /**
      *   property status: active
      *
-     *   display name: 'LastCheckedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCheckedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepoSlug'
+     */
+    readonly repoSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +118,18 @@ export namespace RepositoryContract {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationPassed'
+     */
+    readonly verificationPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     strictProps: RepositoryContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RepositoryContract';
-    description: 'A contract record governing the integrity and sourcing rules for the APQC repository, including seed integrity and dependency floors.';
+    description: 'Governed contract binding repository-level invariants including dependency floors, build integrity, and test coverage.';
     displayName: 'Repository Contract';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcedContracts: $ObjectMetadata.Link<LexiconContract, true>;
+      governingIdentity: $ObjectMetadata.Link<ActorIdentity, false>;
+      validatedLexicons: $ObjectMetadata.Link<LexiconContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +185,15 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintIsicCode'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintIsicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractName'
+       *   display name: 'ContractDigest'
        */
-      contractName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractStatus'
-       */
-      contractStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      contractDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +203,9 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DependencyFloorSha'
+       *   display name: 'DependencyFloorMet'
        */
-      dependencyFloorSha: $PropertyDef<'string', 'nullable', 'single'>;
+      dependencyFloorMet: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +233,21 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCheckedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCheckedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepoSlug'
+       */
+      repoSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +260,18 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationPassed'
+       */
+      verificationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.RepositoryContract';
     status: 'ACTIVE';

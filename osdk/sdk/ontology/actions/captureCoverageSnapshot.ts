@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureCoverageSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bpmnArtifactPath: {
-      displayName: 'BpmnArtifactPath';
+    bpmnRef: {
+      displayName: 'BpmnRef';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     coverageRatio: {
       displayName: 'CoverageRatio';
@@ -59,11 +71,17 @@ export namespace captureCoverageSnapshot {
       nullable: false;
       type: 'string';
     };
-    snapshotTimestamp: {
-      displayName: 'SnapshotTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalCategories: {
       displayName: 'TotalCategories';
@@ -86,10 +104,14 @@ export namespace captureCoverageSnapshot {
   };
 
   /**
-   * Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.
+   * Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.
    */
   export interface Params {
-    readonly bpmnArtifactPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly bpmnRef?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -105,7 +127,9 @@ export namespace captureCoverageSnapshot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalCategories: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +141,7 @@ export namespace captureCoverageSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.
+     * Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureCoverageSnapshot.Params,
@@ -132,13 +156,15 @@ export namespace captureCoverageSnapshot {
 }
 
 /**
- * Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.
+ * Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bpmnArtifactPath]
+ * @param {ActionParam.PrimitiveType<"string">} [bpmnRef]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
  * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"integer">} coveredCategories
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -146,7 +172,8 @@ export namespace captureCoverageSnapshot {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalCategories
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace captureCoverageSnapshot {
 export interface captureCoverageSnapshot extends ActionDefinition<captureCoverageSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureCoverageSnapshot';
-    description: 'Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.';
+    description: 'Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.';
     displayName: 'Capture Coverage Snapshot';
     modifiedEntities: {
       CoverageSnapshot: {

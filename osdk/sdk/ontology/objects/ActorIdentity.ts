@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SubprocessDefinition } from './SubprocessDefinition.js';
+import type { RepositoryContract } from './RepositoryContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,22 @@ import type {
 export namespace ActorIdentity {
   export type PropertyKeys =
     | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'meshTopic'
-    | 'placementTier'
+    | 'isicRev5Code'
+    | 'meshPlacement'
+    | 'ontologyVerificationState'
     | 'registeredAt'
-    | 'requiredCapabilities'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedSubprocesses: SubprocessDefinition.ObjectSet;
+    readonly governedContracts: RepositoryContract.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +43,12 @@ export namespace ActorIdentity {
      *   display name: 'ActorDid'
      */
     readonly actorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +82,21 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'MeshTopic'
+     *   display name: 'IsicRev5Code'
      */
-    readonly meshTopic: $PropType['string'] | undefined;
+    readonly isicRev5Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacementTier'
+     *   display name: 'MeshPlacement'
      */
-    readonly placementTier: $PropType['string'] | undefined;
+    readonly meshPlacement: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'RequiredCapabilities'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiredCapabilities: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     strictProps: ActorIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorIdentity';
-    description: 'The decentralized identity record for the APQC coordinator actor, including its DID document and mesh placement configuration.';
-    displayName: 'Actor DID Identity';
+    description: 'Registered identity record for the apqc actor, binding DID, ISIC classification, and mesh placement.';
+    displayName: 'Actor Identity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedSubprocesses: $ObjectMetadata.Link<SubprocessDefinition, true>;
+      governedContracts: $ObjectMetadata.Link<RepositoryContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +178,12 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
        *   display name: 'ActorDid'
        */
       actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +217,21 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeshTopic'
+       *   display name: 'IsicRev5Code'
        */
-      meshTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacementTier'
+       *   display name: 'MeshPlacement'
        */
-      placementTier: $PropertyDef<'string', 'nullable', 'single'>;
+      meshPlacement: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +241,9 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiredCapabilities'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

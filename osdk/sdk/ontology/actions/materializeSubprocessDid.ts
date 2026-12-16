@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace materializeSubprocessDid {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compiledAt: {
+      displayName: 'CompiledAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    didMaterialized: {
+      displayName: 'DidMaterialized';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,32 +59,20 @@ export namespace materializeSubprocessDid {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    materializedAt: {
-      displayName: 'MaterializedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    meshTopic: {
-      displayName: 'MeshTopic';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    parentCategoryCode: {
-      displayName: 'ParentCategoryCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    subprocessDid: {
-      displayName: 'SubprocessDid';
+    subprocessName: {
+      displayName: 'SubprocessName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,19 +89,25 @@ export namespace materializeSubprocessDid {
       nullable: false;
       type: 'string';
     };
-    wasmComponentPath: {
-      displayName: 'WasmComponentPath';
+    wasmComponentRef: {
+      displayName: 'WasmComponentRef';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
   };
 
   /**
-   * Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.
+   * Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly didMaterialized: ActionParam.PrimitiveType<'boolean'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,27 +117,23 @@ export namespace materializeSubprocessDid {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly materializedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly meshTopic: ActionParam.PrimitiveType<'string'>;
-
-    readonly parentCategoryCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly subprocessDid: ActionParam.PrimitiveType<'string'>;
+    readonly subprocessName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wasmComponentPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly wasmComponentRef: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.
+     * Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: materializeSubprocessDid.Params,
@@ -140,30 +148,31 @@ export namespace materializeSubprocessDid {
 }
 
 /**
- * Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.
+ * Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} didMaterialized
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [materializedAt]
- * @param {ActionParam.PrimitiveType<"string">} meshTopic
- * @param {ActionParam.PrimitiveType<"string">} parentCategoryCode
- * @param {ActionParam.PrimitiveType<"string">} subprocessDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subprocessName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [wasmComponentPath]
+ * @param {ActionParam.PrimitiveType<"string">} wasmComponentRef
  */
 export interface materializeSubprocessDid extends ActionDefinition<materializeSubprocessDid.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'materializeSubprocessDid';
-    description: 'Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.';
+    description: 'Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.';
     displayName: 'Materialize Subprocess DID';
     modifiedEntities: {
       SubprocessDefinition: {

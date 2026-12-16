@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-coverage-snapshot": {
       "apiName": "capture-coverage-snapshot",
-      "description": "Generates a new coverage snapshot by comparing all process categories against their materialized subprocesses and computing the coverage ratio.",
+      "description": "Materialize a point-in-time coverage measurement across all PCF categories and their linked subprocesses.",
       "displayName": "Capture Coverage Snapshot",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "bpmnArtifactPath": {
+        "bpmnRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BpmnArtifactPath",
+          "displayName": "BpmnRef",
           "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
           "typeClasses": []
         },
         "coverageRatio": {
@@ -127,13 +145,22 @@
             }
           }
         },
-        "snapshotTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SnapshotTimestamp",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalCategories": {
@@ -169,7 +196,7 @@
     },
     "materialize-subprocess-did": {
       "apiName": "materialize-subprocess-did",
-      "description": "Creates a new subprocess definition by materializing a DID from a given process category, assigning mesh placement and WASM component path.",
+      "description": "Generate and bind a DID to a subprocess definition, enabling decentralized identity resolution in the kqe mesh.",
       "displayName": "Materialize Subprocess DID",
       "operations": [
         {
@@ -178,12 +205,39 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compiledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompiledAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didMaterialized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DidMaterialized",
           "required": true,
           "typeClasses": []
         },
@@ -267,48 +321,30 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "materializedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaterializedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "meshTopic": {
+        "subprocessName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshTopic",
-          "required": true,
-          "typeClasses": []
-        },
-        "parentCategoryCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ParentCategoryCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "subprocessDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SubprocessDid",
+          "displayName": "SubprocessName",
           "required": true,
           "typeClasses": []
         },
@@ -330,13 +366,13 @@
           "required": true,
           "typeClasses": []
         },
-        "wasmComponentPath": {
+        "wasmComponentRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WasmComponentPath",
-          "required": false,
+          "displayName": "WasmComponentRef",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -345,7 +381,7 @@
     },
     "register-actor-identity": {
       "apiName": "register-actor-identity",
-      "description": "Registers or updates the DID-based actor identity record with mesh topic, placement tier, and required capabilities.",
+      "description": "Register or update the actor's DID, ISIC classification, and mesh placement in the identity registry.",
       "displayName": "Register Actor Identity",
       "operations": [
         {
@@ -361,6 +397,15 @@
           "description": "",
           "displayName": "ActorDid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -452,22 +497,31 @@
             }
           }
         },
-        "meshTopic": {
+        "isicRev5Code": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshTopic",
+          "displayName": "IsicRev5Code",
           "required": true,
           "typeClasses": []
         },
-        "placementTier": {
+        "meshPlacement": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlacementTier",
+          "displayName": "MeshPlacement",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registeredAt": {
@@ -479,12 +533,12 @@
           "required": false,
           "typeClasses": []
         },
-        "requiredCapabilities": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequiredCapabilities",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +566,7 @@
     },
     "sync-process-category": {
       "apiName": "sync-process-category",
-      "description": "Synchronizes a process category record with the authoritative PCF v7.4 catalog, updating maturity level and canonical name if changed.",
+      "description": "Synchronize a PCF category node from the org-apqc-pcf authoritative catalog, updating source tier and ISIC mapping.",
       "displayName": "Sync Process Category",
       "operations": [
         {
@@ -521,13 +575,13 @@
         }
       ],
       "parameters": {
-        "categoryCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CategoryCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "categoryName": {
@@ -646,12 +700,39 @@
           "required": false,
           "typeClasses": []
         },
-        "maturityLevel": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pcfLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MaturityLevel",
+          "displayName": "PcfLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceTier",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +760,7 @@
     },
     "validate-lexicon-contract": {
       "apiName": "validate-lexicon-contract",
-      "description": "Runs the lexicon contract test suite against a given lexicon definition and updates the validation status and timestamp.",
+      "description": "Run schema validation against the wire lexicon JSON and bind the resulting digest to the contract record.",
       "displayName": "Validate Lexicon Contract",
       "operations": [
         {
@@ -688,13 +769,31 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "contractVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ContractVersion",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,31 +885,31 @@
             }
           }
         },
-        "isContractValid": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsContractValid",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastValidatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastValidatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "lexiconName": {
+        "lexiconPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LexiconName",
+          "displayName": "LexiconPath",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -819,6 +918,15 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -831,12 +939,12 @@
           "required": true,
           "typeClasses": []
         },
-        "wireFormat": {
+        "validationPassed": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "WireFormat",
+          "displayName": "ValidationPassed",
           "required": true,
           "typeClasses": []
         }
@@ -846,7 +954,7 @@
     },
     "verify-repository-contract": {
       "apiName": "verify-repository-contract",
-      "description": "Checks dependency floors, seed integrity, and blueprint ISIC alignment for the repository contract and updates verification status.",
+      "description": "Execute full repository contract verification including dependency floor checks, build integrity, and test coverage.",
       "displayName": "Verify Repository Contract",
       "operations": [
         {
@@ -855,31 +963,22 @@
         }
       ],
       "parameters": {
-        "blueprintIsicCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlueprintIsicCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "contractName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContractName",
-          "required": true,
-          "typeClasses": []
-        },
-        "contractStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContractStatus",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "contractDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractDigest",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -891,13 +990,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dependencyFloorSha": {
+        "dependencyFloorMet": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "DependencyFloorSha",
-          "required": true,
+          "displayName": "DependencyFloorMet",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -980,12 +1079,30 @@
             }
           }
         },
-        "lastCheckedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastCheckedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repoSlug": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepoSlug",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1006,6 +1123,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "VerificationPassed",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-repository-contract",
@@ -1014,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-apqc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,11 +1260,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedSubprocesses",
+          "apiName": "governedContracts",
           "cardinality": "MANY",
-          "displayName": "governedSubprocesses",
-          "linkTypeRid": "ri.ActorIdentity.actor-identity-governs-subprocess.SubprocessDefinition",
-          "objectTypeApiName": "SubprocessDefinition",
+          "displayName": "governedContracts",
+          "linkTypeRid": "ri.ActorIdentity.actor-identity-governs-repository.RepositoryContract",
+          "objectTypeApiName": "RepositoryContract",
           "status": "ACTIVE"
         }
       ],
@@ -1145,8 +1272,8 @@
         "aliases": [],
         "apiName": "ActorIdentity",
         "datasources": [],
-        "description": "The decentralized identity record for the APQC coordinator actor, including its DID document and mesh placement configuration.",
-        "displayName": "Actor DID Identity",
+        "description": "Registered identity record for the apqc actor, binding DID, ISIC classification, and mesh placement.",
+        "displayName": "Actor Identity",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1161,6 +1288,18 @@
             },
             "displayName": "ActorDid",
             "rid": "ri.ActorIdentity.actorDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorIdentity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1227,24 +1366,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshTopic": {
+          "isicRev5Code": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshTopic",
-            "rid": "ri.ActorIdentity.meshTopic",
+            "displayName": "IsicRev5Code",
+            "rid": "ri.ActorIdentity.isicRev5Code",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placementTier": {
+          "meshPlacement": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlacementTier",
-            "rid": "ri.ActorIdentity.placementTier",
+            "displayName": "MeshPlacement",
+            "rid": "ri.ActorIdentity.meshPlacement",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorIdentity.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1263,12 +1414,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredCapabilities": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequiredCapabilities",
-            "rid": "ri.ActorIdentity.requiredCapabilities",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1460,7 @@
     "CoverageSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,10 +1469,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredCategoriesViaSnapshotCoversCategory",
+          "apiName": "coveredCategoriesViaCoverageSnapshotCoversCategory",
           "cardinality": "MANY",
-          "displayName": "coveredCategoriesViaSnapshotCoversCategory",
-          "linkTypeRid": "ri.CoverageSnapshot.snapshot-covers-category.ProcessCategory",
+          "displayName": "coveredCategoriesViaCoverageSnapshotCoversCategory",
+          "linkTypeRid": "ri.CoverageSnapshot.coverage-snapshot-covers-category.ProcessCategory",
           "objectTypeApiName": "ProcessCategory",
           "status": "ACTIVE"
         }
@@ -1330,7 +1481,7 @@
         "aliases": [],
         "apiName": "CoverageSnapshot",
         "datasources": [],
-        "description": "A point-in-time snapshot of process category coverage across the PCF hierarchy, used to track completeness of subprocess materialization.",
+        "description": "Point-in-time measurement of PCF category coverage across the actor's materialized subprocess graph.",
         "displayName": "Coverage Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1340,12 +1491,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bpmnArtifactPath": {
+          "bpmnRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BpmnArtifactPath",
-            "rid": "ri.CoverageSnapshot.bpmnArtifactPath",
+            "displayName": "BpmnRef",
+            "rid": "ri.CoverageSnapshot.bpmnRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.CoverageSnapshot.capturedAt",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1611,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SnapshotTimestamp",
-            "rid": "ri.CoverageSnapshot.snapshotTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1494,7 +1681,7 @@
     "LexiconContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1503,19 +1690,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedSubprocesses",
+          "apiName": "boundSubprocesses",
           "cardinality": "MANY",
-          "displayName": "governedSubprocesses",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-event.SubprocessDefinition",
+          "displayName": "boundSubprocesses",
+          "linkTypeRid": "ri.LexiconContract.lexicon-contract-binds-subprocess.SubprocessDefinition",
           "objectTypeApiName": "SubprocessDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "enforcingRepository",
+          "apiName": "contractRecord",
           "cardinality": "ONE",
-          "displayName": "enforcingRepository",
+          "displayName": "contractRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RepositoryContract.repository-contract-enforces-lexicon.LexiconContract",
+          "linkTypeRid": "ri.RepositoryContract.repository-contract-validates-lexicon.LexiconContract",
           "objectTypeApiName": "RepositoryContract",
           "status": "ACTIVE"
         }
@@ -1524,7 +1711,7 @@
         "aliases": [],
         "apiName": "LexiconContract",
         "datasources": [],
-        "description": "A wire-format lexicon definition that governs the shape of events emitted or consumed by the APQC actor on the mesh.",
+        "description": "A validated contract binding wire lexicons to kotoba S-form specifications, ensuring schema integrity across the mesh.",
         "displayName": "Lexicon Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1534,6 +1721,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LexiconContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractDigest",
+            "rid": "ri.LexiconContract.contractDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractVersion": {
             "dataType": {
               "type": "string"
@@ -1606,36 +1817,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isContractValid": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsContractValid",
-            "rid": "ri.LexiconContract.isContractValid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastValidatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastValidatedAt",
-            "rid": "ri.LexiconContract.lastValidatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lexiconName": {
+          "lexiconPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LexiconName",
-            "rid": "ri.LexiconContract.lexiconName",
+            "displayName": "LexiconPath",
+            "rid": "ri.LexiconContract.lexiconPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LexiconContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LexiconContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1654,6 +1865,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.LexiconContract.validatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -1666,12 +1889,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wireFormat": {
+          "validationPassed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "WireFormat",
-            "rid": "ri.LexiconContract.wireFormat",
+            "displayName": "ValidationPassed",
+            "rid": "ri.LexiconContract.validationPassed",
             "status": {
               "type": "active"
             },
@@ -1688,7 +1911,7 @@
     "ProcessCategory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1697,20 +1920,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "subprocesses",
+          "apiName": "subprocessDefinitions",
           "cardinality": "MANY",
-          "displayName": "subprocesses",
-          "linkTypeRid": "ri.ProcessCategory.category-contains-subprocess.SubprocessDefinition",
+          "displayName": "subprocessDefinitions",
+          "linkTypeRid": "ri.ProcessCategory.process-category-has-subprocess.SubprocessDefinition",
           "objectTypeApiName": "SubprocessDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "snapshots",
+          "apiName": "snapshotRecord",
           "cardinality": "ONE",
-          "displayName": "snapshots",
+          "displayName": "snapshotRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageSnapshot.snapshot-covers-category.ProcessCategory",
+          "linkTypeRid": "ri.CoverageSnapshot.coverage-snapshot-covers-category.ProcessCategory",
           "objectTypeApiName": "CoverageSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.apqc-pcf-coordinator-to-repository-anchor.ProcessCategory",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.apqc-pcf-coordinator-to-canonical-parent.ProcessCategory",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1718,8 +1959,8 @@
         "aliases": [],
         "apiName": "ProcessCategory",
         "datasources": [],
-        "description": "A top-level or sub-level process category from the APQC Process Classification Framework, sourced at a defined maturity level (L1 authoritative, L2-L4 representative).",
-        "displayName": "PCF Process Category",
+        "description": "A node in the APQC PCF v7.4 hierarchical classification tree, sourced from the authoritative L1 catalog boundary.",
+        "displayName": "Process Category",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1728,12 +1969,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "categoryCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CategoryCode",
-            "rid": "ri.ProcessCategory.categoryCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcessCategory.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1836,12 +2077,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maturityLevel": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcessCategory.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pcfLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.ProcessCategory.maturityLevel",
+            "displayName": "PcfLevel",
+            "rid": "ri.ProcessCategory.pcfLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcessCategory.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceTier",
+            "rid": "ri.ProcessCategory.sourceTier",
             "status": {
               "type": "active"
             },
@@ -1882,7 +2159,7 @@
     "RepositoryContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1891,10 +2168,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "enforcedContracts",
+          "apiName": "governingIdentity",
+          "cardinality": "ONE",
+          "displayName": "governingIdentity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorIdentity.actor-identity-governs-repository.RepositoryContract",
+          "objectTypeApiName": "ActorIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatedLexicons",
           "cardinality": "MANY",
-          "displayName": "enforcedContracts",
-          "linkTypeRid": "ri.RepositoryContract.repository-contract-enforces-lexicon.LexiconContract",
+          "displayName": "validatedLexicons",
+          "linkTypeRid": "ri.RepositoryContract.repository-contract-validates-lexicon.LexiconContract",
           "objectTypeApiName": "LexiconContract",
           "status": "ACTIVE"
         }
@@ -1903,7 +2189,7 @@
         "aliases": [],
         "apiName": "RepositoryContract",
         "datasources": [],
-        "description": "A contract record governing the integrity and sourcing rules for the APQC repository, including seed integrity and dependency floors.",
+        "description": "Governed contract binding repository-level invariants including dependency floors, build integrity, and test coverage.",
         "displayName": "Repository Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1913,36 +2199,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blueprintIsicCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintIsicCode",
-            "rid": "ri.RepositoryContract.blueprintIsicCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RepositoryContract.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contractName": {
+          "contractDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContractName",
-            "rid": "ri.RepositoryContract.contractName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contractStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ContractStatus",
-            "rid": "ri.RepositoryContract.contractStatus",
+            "displayName": "ContractDigest",
+            "rid": "ri.RepositoryContract.contractDigest",
             "status": {
               "type": "active"
             },
@@ -1961,12 +2235,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dependencyFloorSha": {
+          "dependencyFloorMet": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "DependencyFloorSha",
-            "rid": "ri.RepositoryContract.dependencyFloorSha",
+            "displayName": "DependencyFloorMet",
+            "rid": "ri.RepositoryContract.dependencyFloorMet",
             "status": {
               "type": "active"
             },
@@ -2021,12 +2295,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCheckedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastCheckedAt",
-            "rid": "ri.RepositoryContract.lastCheckedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RepositoryContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoSlug": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepoSlug",
+            "rid": "ri.RepositoryContract.repoSlug",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RepositoryContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2056,6 +2354,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "VerificationPassed",
+            "rid": "ri.RepositoryContract.verificationPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.RepositoryContract.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RepositoryContract",
@@ -2067,7 +2389,7 @@
     "SubprocessDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2080,25 +2402,16 @@
           "cardinality": "ONE",
           "displayName": "parentCategory",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProcessCategory.category-contains-subprocess.SubprocessDefinition",
+          "linkTypeRid": "ri.ProcessCategory.process-category-has-subprocess.SubprocessDefinition",
           "objectTypeApiName": "ProcessCategory",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingIdentity",
+          "apiName": "contractRecord",
           "cardinality": "ONE",
-          "displayName": "governingIdentity",
+          "displayName": "contractRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorIdentity.actor-identity-governs-subprocess.SubprocessDefinition",
-          "objectTypeApiName": "ActorIdentity",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingContract",
-          "cardinality": "ONE",
-          "displayName": "governingContract",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-event.SubprocessDefinition",
+          "linkTypeRid": "ri.LexiconContract.lexicon-contract-binds-subprocess.SubprocessDefinition",
           "objectTypeApiName": "LexiconContract",
           "status": "ACTIVE"
         }
@@ -2107,8 +2420,8 @@
         "aliases": [],
         "apiName": "SubprocessDefinition",
         "datasources": [],
-        "description": "A materialized subprocess derived from a process category, carrying its own DID identity and mesh placement metadata.",
-        "displayName": "Materialized Subprocess",
+        "description": "A materialized subprocess cell compiled from kotoba-clj defgraph to WASM Component, bound to a PCF category.",
+        "displayName": "Subprocess Definition",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2117,12 +2430,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubprocessDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compiledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompiledAt",
+            "rid": "ri.SubprocessDefinition.compiledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SubprocessDefinition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didMaterialized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DidMaterialized",
+            "rid": "ri.SubprocessDefinition.didMaterialized",
             "status": {
               "type": "active"
             },
@@ -2177,60 +2526,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.SubprocessDefinition.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "materializedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MaterializedAt",
-            "rid": "ri.SubprocessDefinition.materializedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meshTopic": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshTopic",
-            "rid": "ri.SubprocessDefinition.meshTopic",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubprocessDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentCategoryCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentCategoryCode",
-            "rid": "ri.SubprocessDefinition.parentCategoryCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubprocessDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subprocessDid": {
+          "subprocessName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubprocessDid",
-            "rid": "ri.SubprocessDefinition.subprocessDid",
+            "displayName": "SubprocessName",
+            "rid": "ri.SubprocessDefinition.subprocessName",
             "status": {
               "type": "active"
             },
@@ -2261,12 +2586,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wasmComponentPath": {
+          "wasmComponentRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WasmComponentPath",
-            "rid": "ri.SubprocessDefinition.wasmComponentPath",
+            "displayName": "WasmComponentRef",
+            "rid": "ri.SubprocessDefinition.wasmComponentRef",
             "status": {
               "type": "active"
             },
@@ -2279,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "apqcPcfCoordinatorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "apqcPcfCoordinatorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.apqc-pcf-coordinator-to-repository-anchor.ProcessCategory",
+          "objectTypeApiName": "ProcessCategory",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "apqcPcfCoordinatorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "apqcPcfCoordinatorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.apqc-pcf-coordinator-to-canonical-parent.ProcessCategory",
+          "objectTypeApiName": "ProcessCategory",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiApqc",
-    "description": "Ontology for the APQC Process Classification Framework (PCF v7.4) coordinator actor that manages process category lookup, subprocess materialization, coverage tracking, and DID-based actor identity wi",
+    "description": "Ontology for the APQC Process Classification Framework (PCF v7.4) coordinator actor, governing process category materialization, coverage tracking, lexicon contract validation, and actor identity regi",
     "displayName": "APQC PCF Coordinator Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-apqc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

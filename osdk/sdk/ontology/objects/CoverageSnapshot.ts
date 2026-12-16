@@ -17,7 +17,9 @@ import type {
 
 export namespace CoverageSnapshot {
   export type PropertyKeys =
-    | 'bpmnArtifactPath'
+    | 'bpmnRef'
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'coverageRatio'
     | 'coveredCategories'
     | 'createdAt'
@@ -25,22 +27,35 @@ export namespace CoverageSnapshot {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'snapshotTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalCategories'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredCategoriesViaSnapshotCoversCategory: ProcessCategory.ObjectSet;
+    readonly coveredCategoriesViaCoverageSnapshotCoversCategory: ProcessCategory.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BpmnArtifactPath'
+     *   display name: 'BpmnRef'
      */
-    readonly bpmnArtifactPath: $PropType['string'] | undefined;
+    readonly bpmnRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +101,15 @@ export namespace CoverageSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
     strictProps: CoverageSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageSnapshot';
-    description: 'A point-in-time snapshot of process category coverage across the PCF hierarchy, used to track completeness of subprocess materialization.';
+    description: "Point-in-time measurement of PCF category coverage across the actor's materialized subprocess graph.";
     displayName: 'Coverage Snapshot';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredCategoriesViaSnapshotCoversCategory: $ObjectMetadata.Link<ProcessCategory, true>;
+      coveredCategoriesViaCoverageSnapshotCoversCategory: $ObjectMetadata.Link<ProcessCategory, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BpmnArtifactPath'
+       *   display name: 'BpmnRef'
        */
-      bpmnArtifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      bpmnRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,15 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

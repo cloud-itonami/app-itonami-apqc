@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProcessCategory } from './ProcessCategory.js';
-import type { ActorIdentity } from './ActorIdentity.js';
 import type { LexiconContract } from './LexiconContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,23 +18,23 @@ import type {
 
 export namespace SubprocessDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'compiledAt'
     | 'createdAt'
+    | 'didMaterialized'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'materializedAt'
-    | 'meshTopic'
-    | 'parentCategoryCode'
-    | 'subprocessDid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'subprocessName'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wasmComponentPath';
+    | 'wasmComponentRef';
 
   export interface Links {
-    readonly governingContract: $SingleLinkAccessor<LexiconContract>;
-    readonly governingIdentity: $SingleLinkAccessor<ActorIdentity>;
+    readonly contractRecord: $SingleLinkAccessor<LexiconContract>;
     readonly parentCategory: $SingleLinkAccessor<ProcessCategory>;
   }
 
@@ -43,9 +42,27 @@ export namespace SubprocessDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompiledAt'
+     */
+    readonly compiledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DidMaterialized'
+     */
+    readonly didMaterialized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,33 +90,21 @@ export namespace SubprocessDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterializedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materializedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshTopic'
+     *   display name: 'SubprocessName'
      */
-    readonly meshTopic: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ParentCategoryCode'
-     */
-    readonly parentCategoryCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubprocessDid'
-     */
-    readonly subprocessDid: $PropType['string'] | undefined;
+    readonly subprocessName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,9 +120,9 @@ export namespace SubprocessDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'WasmComponentPath'
+     *   display name: 'WasmComponentRef'
      */
-    readonly wasmComponentPath: $PropType['string'] | undefined;
+    readonly wasmComponentRef: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,8 +153,8 @@ export interface SubprocessDefinition extends $ObjectTypeDefinition {
     strictProps: SubprocessDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubprocessDefinition';
-    description: 'A materialized subprocess derived from a process category, carrying its own DID identity and mesh placement metadata.';
-    displayName: 'Materialized Subprocess';
+    description: 'A materialized subprocess cell compiled from kotoba-clj defgraph to WASM Component, bound to a PCF category.';
+    displayName: 'Subprocess Definition';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,14 +162,13 @@ export interface SubprocessDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingContract: $ObjectMetadata.Link<LexiconContract, false>;
-      governingIdentity: $ObjectMetadata.Link<ActorIdentity, false>;
+      contractRecord: $ObjectMetadata.Link<LexiconContract, false>;
       parentCategory: $ObjectMetadata.Link<ProcessCategory, false>;
     };
     pluralDisplayName: '';
@@ -174,9 +178,27 @@ export interface SubprocessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompiledAt'
+       */
+      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DidMaterialized'
+       */
+      didMaterialized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,21 @@ export interface SubprocessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterializedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      materializedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshTopic'
+       *   display name: 'SubprocessName'
        */
-      meshTopic: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ParentCategoryCode'
-       */
-      parentCategoryCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubprocessDid'
-       */
-      subprocessDid: $PropertyDef<'string', 'nullable', 'single'>;
+      subprocessName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +256,9 @@ export interface SubprocessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WasmComponentPath'
+       *   display name: 'WasmComponentRef'
        */
-      wasmComponentPath: $PropertyDef<'string', 'nullable', 'single'>;
+      wasmComponentRef: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SubprocessDefinition';
     status: 'ACTIVE';
